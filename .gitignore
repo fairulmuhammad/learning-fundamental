@@ -1,0 +1,20 @@
+# Ignore PHP vendor directory
+php_starter/vendor/
+
+# Composer artifacts
+php_starter/composer.lock
+
+# Python virtual env
+python_starter/.venv/
+
+# Python cache
+**/__pycache__/
+**/*.pyc
+
+# IDE/editor
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

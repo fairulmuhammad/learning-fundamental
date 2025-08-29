@@ -1,0 +1,24 @@
+name: PHP CI
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PHP
+        uses:shivammathur/setup-php@v3
+        with:
+          php-version: '8.1'
+          tools: composer
+      - name: Install dependencies
+        run: composer install --no-progress --no-suggest
+        working-directory: php_starter
+      - name: Run phpstan
+        run: vendor/bin/phpstan analyse -c php_starter/phpstan.neon
+        working-directory: php_starter
+      - name: Run tests
+        run: vendor/bin/phpunit -c php_starter/phpunit.xml
+        working-directory: php_starter
